@@ -99,3 +99,37 @@ async function buscarCep() {
     msgErro.textContent = 'Erro de conexão. Verifique sua internet e tente novamente.';
   }
 }
+async function carregarFeriados() {
+  const statusEl = document.getElementById('status-lista');
+  const listaEl = document.getElementById('lista-feriados');
+
+  // Limpa lista anterior e exibe mensagem de carregamento
+  listaEl.innerHTML = '';
+  statusEl.style.color = '#004587';
+  statusEl.textContent = 'Carregando lista de feriados...';
+
+  try {
+    const resposta = await fetch('https://brasilapi.com.br/api/feriados/v1/2026');
+
+    if (!resposta.ok) {
+      throw new Error(`Erro HTTP: ${resposta.status}`);
+    }
+
+    const feriados = await resposta.json();
+
+    // Limpa a mensagem de "Carregando..."
+    statusEl.textContent = '';
+
+    // Exibe ao menos 5 itens usando forEach e createElement
+    feriados.slice(0, 8).forEach(function (feriado) {
+      const li = document.createElement('li');
+      const dataFormatada = feriado.date.split('-').reverse().join('/');
+      li.textContent = `${dataFormatada} — ${feriado.name} (${feriado.type})`;
+      listaEl.appendChild(li);
+    });
+
+  } catch (erro) {
+    statusEl.style.color = '#d93025';
+    statusEl.textContent = 'Falha ao carregar os dados da API. Verifique sua conexão e tente novamente.';
+  }
+}
