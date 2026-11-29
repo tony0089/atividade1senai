@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Feriados Nacionais 2026</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <main style="max-width: 600px; margin: 40px auto; padding: 20px;">
+    <h2>Feriados Nacionais (2026)</h2>
+    <p>Confira as datas em que haverá alteração no funcionamento:</p>
+
+    <button type="button" id="btn-carregar" onclick="carregarFeriados()">Carregar Feriados</button>
+
+    <!-- Mensagem de carregando e erro -->
+    <p id="status-lista" style="font-weight: bold; margin-top: 15px;"></p>
+
+    <!-- Lista onde os itens serão inseridos via createElement -->
+    <ul id="lista-feriados" style="margin-top: 15px; line-height: 1.8;"></ul>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
